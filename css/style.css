@@ -1,0 +1,227 @@
+:root {
+  --primary: #2563eb; /* Professional Blue */
+  --secondary: #3b82f6; /* Slate Blue */
+  --bg-gradient-1: #e2e8f0; /* Slate 200 */
+  --bg-gradient-2: #f1f5f9; /* Slate 100 */
+  --bg-gradient-3: #cbd5e1; /* Slate 300 for depth */
+  --text-dark: #0f172a; /* Slate 900 for high contrast */
+  --text-light: #f8fafc;
+  --glass-bg-light: rgba(255, 255, 255, 0.85); /* More opaque */
+  --glass-bg-dark: rgba(17, 24, 39, 0.8);
+  --glass-border-light: rgba(255, 255, 255, 0.7);
+  --glass-border-dark: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode {
+  --primary: #ff8008; /* Retaining the vibrant accents for dark mode */
+  --secondary: #ffc837;
+  --bg-gradient-1: #0f2027;
+  --bg-gradient-2: #203a43;
+  --bg-gradient-3: #2c5364;
+  --text-dark: #f3f4f6; 
+  --glass-bg-light: var(--glass-bg-dark);
+  --glass-border-light: var(--glass-border-dark);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-dark);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body.dark-mode {
+  color: var(--text-light);
+}
+
+/* Animated Gradient Background */
+.animated-bg {
+  background: linear-gradient(-45deg, var(--bg-gradient-1), var(--bg-gradient-2), var(--bg-gradient-3));
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Premium Glassmorphism Card */
+.glass-card {
+  background: var(--glass-bg-light);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border-light);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+  color: var(--text-dark); /* Readable on light backgrounds */
+}
+
+body.dark-mode .glass-card {
+   color: var(--text-light);
+   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Action Inputs & Buttons */
+.glass-input {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  color: var(--text-dark) !important;
+  backdrop-filter: blur(5px);
+}
+.glass-input::placeholder { color: rgba(0, 0, 0, 0.4) !important; }
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2) !important;
+}
+
+body.dark-mode .glass-input {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: var(--text-light) !important;
+}
+body.dark-mode .glass-input::placeholder { color: rgba(255, 255, 255, 0.5) !important; }
+body.dark-mode .glass-input:focus {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: #fff !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2) !important;
+}
+
+.btn-gradient {
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  color: #000;
+  font-weight: 600;
+  border: none;
+  transition: all 0.3s ease;
+  border-radius: 30px;
+}
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  opacity: 0.95;
+}
+
+/* Stepper line connections */
+.step-line-bg {
+  background: rgba(0, 0, 0, 0.1);
+}
+body.dark-mode .step-line-bg {
+  background: rgba(255, 255, 255, 0.2);
+}
+.step-line-active {
+  background: var(--primary);
+}
+body.dark-mode .step-line-active {
+  background: #fff;
+}
+
+/* Stepper overriding Tailwind defaults if necessary */
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  background: rgba(0,0,0,0.05);
+  color: rgba(0,0,0,0.4);
+  border: 2px solid rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+body.dark-mode .step-circle {
+  background: rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.6);
+  border: 2px solid rgba(255,255,255,0.3);
+}
+.step-circle.active {
+  background: #fff;
+  color: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 15px rgba(37,99,235,0.2);
+}
+body.dark-mode .step-circle.active {
+  background: #fff;
+  color: var(--primary);
+  border-color: #fff;
+  box-shadow: 0 0 15px rgba(255,255,255,0.5);
+}
+.step-circle.completed {
+  background: #22c55e; /* Tailwind Green 500 */
+  color: #fff;
+  border-color: #22c55e;
+}
+body.dark-mode .step-circle.completed {
+  background: #22c55e;
+  color: #fff;
+  border-color: #22c55e;
+}
+
+/* Custom Panels inside Glass Card (Theme Aware) */
+.glass-panel {
+  background: rgba(0, 0, 0, 0.03) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+body.dark-mode .glass-panel {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.btn-back-glass {
+  background: rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  color: inherit !important;
+}
+.btn-back-glass:hover {
+  background: rgba(0, 0, 0, 0.1) !important;
+}
+body.dark-mode .btn-back-glass {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+body.dark-mode .btn-back-glass:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.glass-divider {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+body.dark-mode .glass-divider {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.glass-icon-bg {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+body.dark-mode .glass-icon-bg {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Progress Ring */
+.progress-ring__circle {
+  transition: stroke-dashoffset 0.8s ease-in-out;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Page Transitions */
+.page-transition {
+  animation: fadeIn 0.5s ease forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Toast Background for SweetAlert to match theme */
+div.swal2-popup {
+    border-radius: 15px !important;
+}
